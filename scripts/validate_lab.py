@@ -23,7 +23,9 @@ def credential_findings(text: str):
     findings = []
     for line_number, line in enumerate(text.splitlines(), 1):
         for match in CREDENTIAL_ASSIGNMENT.finditer(line):
-            value = match.group("value").strip().strip("\\"'")
+            value = match.group("value").strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in (chr(34), chr(39)):
+                value = value[1:-1]
             if value.lower() in PLACEHOLDERS or value.startswith("<") and value.endswith(">"):
                 continue
             if len(value) < 8:
