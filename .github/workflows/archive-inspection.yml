@@ -29,3 +29,13 @@ jobs:
           find extracted -type f -printf '%p (%s bytes)\n' | sort
           echo "---- Splunk/config inventory ----"
           find extracted -type f \( -iname '*.conf' -o -iname '*.csv' -o -iname '*.json' -o -iname '*.xml' -o -iname '*.md' -o -iname '*.spl' -o -iname '*.txt' \) -print | sort
+
+      - name: Preserve extracted lab for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soc-lab-source-inventory
+          path: |
+            archive-files.txt
+            extracted/
+          retention-days: 3
