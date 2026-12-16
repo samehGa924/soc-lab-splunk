@@ -1,0 +1,13 @@
+timestamp,host,source_ip,user,event_type,action,process,command
+2026-08-20T09:12:01Z,WIN-LAB01,10.10.10.21,alex,authentication,failure,, 
+2026-08-20T09:12:08Z,WIN-LAB01,10.10.10.21,alex,authentication,failure,,
+2026-08-20T09:12:15Z,WIN-LAB01,10.10.10.21,alex,authentication,failure,,
+2026-08-20T09:12:22Z,WIN-LAB01,10.10.10.21,alex,authentication,failure,,
+2026-08-20T09:12:31Z,WIN-LAB01,10.10.10.21,alex,authentication,success,,
+2026-08-20T10:03:14Z,WIN-LAB01,10.10.10.45,admin,authentication,failure,,
+2026-08-20T10:05:02Z,WIN-LAB01,10.10.10.45,admin,authentication,success,,
+2026-08-20T11:41:10Z,WIN-LAB01,10.10.10.30,sam,process,start,powershell.exe,"powershell.exe -NoProfile -Command Get-Process"
+2026-08-20T11:45:18Z,WIN-LAB01,10.10.10.30,sam,process,start,powershell.exe,"powershell.exe -NoProfile -Command Get-Service"
+2026-08-20T12:17:44Z,LINUX-LAB01,10.10.10.55,root,authentication,failure,sshd,
+2026-08-20T12:17:49Z,LINUX-LAB01,10.10.10.55,root,authentication,failure,sshd,
+2026-08-20T12:17:56Z,LINUX-LAB01,10.10.10.55,root,authentication,failure,sshd,

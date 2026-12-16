@@ -1,0 +1,5 @@
+index=main event_type=authentication action=failure
+| bin _time span=5m
+| stats count by _time, source_ip, user, host
+| where count >= 3
+| sort - count
