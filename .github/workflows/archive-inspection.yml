@@ -30,6 +30,9 @@ jobs:
           echo "---- Splunk/config inventory ----"
           find extracted -type f \( -iname '*.conf' -o -iname '*.csv' -o -iname '*.json' -o -iname '*.xml' -o -iname '*.md' -o -iname '*.spl' -o -iname '*.txt' \) -print | sort
 
+      - name: Validate sample data and SPL artifacts
+        run: python -m unittest discover -s tests -v
+
       - name: Preserve extracted lab for review
         if: always()
         uses: actions/upload-artifact@v4
