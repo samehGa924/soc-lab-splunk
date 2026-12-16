@@ -44,6 +44,27 @@ index=main event_type=authentication action=failure
 
 This groups failed authentication events by source IP, user, and host to help identify repeated failures. Interpret results as leads for investigation, not automatic proof of compromise.
 
+## Make the lab files browsable
+
+The ZIP archive is preserved as the original source package. To inspect it locally before committing extracted files:
+
+**Linux / macOS**
+```bash
+unzip -l soc-lab-splunk.zip
+mkdir -p extracted-lab
+unzip -q soc-lab-splunk.zip -d extracted-lab
+find extracted-lab -maxdepth 4 -type f -print
+```
+
+**Windows PowerShell**
+```powershell
+Get-Archive -Path .\soc-lab-splunk.zip
+Expand-Archive -LiteralPath .\soc-lab-splunk.zip -DestinationPath .\extracted-lab
+Get-ChildItem .\extracted-lab -Recurse -File
+```
+
+Review the extracted files and remove secrets or personal data before publishing. Then move the verified lab directories (for example, `sample-data/`, `splunk-queries/`, and `notes/`) to the repository root. Keep the ZIP only if it adds value; avoid maintaining duplicate copies of the same content.
+
 ## Suggested workflow
 
 1. Import the synthetic sample data into a dedicated Splunk lab.
