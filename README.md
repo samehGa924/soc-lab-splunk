@@ -1,44 +1,25 @@
 # SOC Lab — Splunk
 
-A hands-on cybersecurity learning project focused on **SIEM-based log monitoring, detection, and basic incident triage using Splunk**.
+A practical learning repository for SIEM-based monitoring, SPL searches, and introductory incident triage using synthetic security events.
 
-> **Lab note:** This repository uses synthetic/sample security events for educational purposes. The included events do not represent real production incidents.
+> **Environment:** Educational lab only. The sample events are synthetic and do not represent real production incidents.
 
-## 🎯 Objectives
+## What this lab covers
 
-* Monitor and analyse Windows/Linux-style security events
-* Practise log analysis using Splunk
-* Write Splunk Processing Language (SPL) queries
-* Detect repeated failed authentication attempts
-* Investigate suspicious authentication activity
-* Review PowerShell process activity
-* Practise basic SOC alert triage and documentation
+- Reviewing authentication failures and repeated login activity.
+- Correlating failed logins with later successful authentication.
+- Reviewing PowerShell process activity.
+- Writing and explaining Splunk Processing Language (SPL) searches.
+- Recording investigation notes and triage decisions.
 
-## 🏗️ Lab Architecture
+## Repository contents
 
-```text
-Synthetic Windows/Linux Events
-            |
-            v
-      +-------------+
-      |    Splunk   |
-      |     SIEM    |
-      +-------------+
-            |
-       SPL Searches
-            |
-            v
-    Detection & Triage
-            |
-            v
-   Investigation Notes
-```
-
-## 📁 Repository Structure
+The current repository includes the complete lab materials in [soc-lab-splunk.zip](soc-lab-splunk.zip). The archive contains:
 
 ```text
 soc-lab-splunk/
 ├── README.md
+├── .gitignore
 ├── sample-data/
 │   └── auth_events.csv
 ├── splunk-queries/
@@ -51,29 +32,9 @@ soc-lab-splunk/
     └── README.md
 ```
 
-## 🔍 Detection Scenarios
+**Note:** The files above are currently packaged in the ZIP archive rather than individually browsable at the repository root. Extracting them into normal Git-tracked directories is a recommended next cleanup step; the archive is preserved in this change.
 
-### 1. Repeated Failed Logins
-
-Identify multiple failed authentication attempts from the same source IP and investigate whether the activity could indicate brute-force or password-spraying behaviour.
-
-### 2. Successful Login After Failed Attempts
-
-Correlate authentication failures with a subsequent successful login and review the account, source IP, host, and timing.
-
-### 3. PowerShell Activity
-
-Review PowerShell process execution and command-line activity to identify events that may require additional investigation.
-
-## 🛠️ Tools & Technologies
-
-* **Splunk SIEM**
-* **Splunk Processing Language (SPL)**
-* Windows/Linux security log concepts
-* SOC monitoring and alert triage
-* Basic incident investigation
-
-## 📊 Example SPL Query
+## Example SPL
 
 ```spl
 index=main event_type=authentication action=failure
@@ -81,35 +42,23 @@ index=main event_type=authentication action=failure
 | sort - count
 ```
 
-This query groups failed authentication events by source IP, user, and host to help identify repeated failures.
+This groups failed authentication events by source IP, user, and host to help identify repeated failures. Interpret results as leads for investigation, not automatic proof of compromise.
 
-## 📝 Incident Triage
+## Suggested workflow
 
-The repository includes a basic triage scenario involving multiple authentication failures followed by a successful login.
+1. Import the synthetic sample data into a dedicated Splunk lab.
+2. Run each query and confirm its field names match the imported data.
+3. Record relevant observations, timestamps, users, hosts, and source addresses.
+4. Correlate with additional endpoint and network evidence before reaching a conclusion.
+5. Document false positives and remediation recommendations.
 
-The investigation considers:
+## Evidence and limitations
 
-* Source IP reputation and expected activity
-* Account ownership
-* Timing of authentication events
-* Additional endpoint and network events
-* Possible privilege or sensitive-resource access
+- The repository describes an educational exercise, not production SOC experience.
+- No real incident response or compromise claim is made.
+- Add screenshots only after capturing genuine results from your own Splunk environment.
+- Do not upload credentials, API keys, personal information, or confidential logs.
 
-The activity should be treated as **suspicious and requiring investigation**, rather than automatically being considered a confirmed compromise.
+## Authorization
 
-## 📸 Lab Screenshots
-
-Screenshots from an actual Splunk lab can be added to the `screenshots/` directory.
-
-Recommended screenshots include:
-
-* Failed-login search results
-* Authentication statistics
-* Splunk dashboards or visualisations
-* Detection results from the sample dataset
-
-Do not upload passwords, API keys, tokens, personal information, or confidential data.
-
-## ⚠️ Disclaimer
-
-This project is created for **educational and cybersecurity training purposes**. Only investigate systems, networks, and data that you own or have explicit authorization to access.
+Use only systems and datasets you own or are explicitly authorized to investigate.
