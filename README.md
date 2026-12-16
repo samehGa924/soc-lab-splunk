@@ -58,7 +58,6 @@ find extracted-lab -maxdepth 4 -type f -print
 
 **Windows PowerShell**
 ```powershell
-Get-Archive -Path .\soc-lab-splunk.zip
 Expand-Archive -LiteralPath .\soc-lab-splunk.zip -DestinationPath .\extracted-lab
 Get-ChildItem .\extracted-lab -Recurse -File
 ```
@@ -72,6 +71,10 @@ Review the extracted files and remove secrets or personal data before publishing
 3. Record relevant observations, timestamps, users, hosts, and source addresses.
 4. Correlate with additional endpoint and network evidence before reaching a conclusion.
 5. Document false positives and remediation recommendations.
+
+## Run the lab
+
+See [docs/SPLUNK_SETUP.md](docs/SPLUNK_SETUP.md) for step-by-step CSV ingestion, timestamp configuration, included SPL searches, and expected observations from the synthetic dataset.
 
 ## Evidence and limitations
 
