@@ -1,0 +1,3 @@
+index=main event_type=process process=powershell.exe
+| table _time host source_ip user process command
+| sort - _time
